@@ -4,218 +4,165 @@ import site from "../content/site.json";
 const c = site.clinic;
 const wa = (msg: string, src = "home") =>
   `https://wa.me/${c.phoneE164}?text=${encodeURIComponent(msg)}&utm_source=site&utm_content=${src}`;
-const waUrg = wa(site.wa.urgencia, "hero");
 const waIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>`;
-// window grid for the building (rows x cols); 2501 = row 3, col 2 (1-based from top)
-const rows = 14, cols = 5;
-const lit = new Set(["2-4", "5-1", "7-3", "9-5", "11-2", "12-4"]);
+const sections = [
+  { id: "urgencia", n: "01", t: "Urgência" },
+  { id: "como-funciona", n: "02", t: "Como funciona" },
+  { id: "tratamentos", n: "03", t: "Tratamentos" },
+  { id: "quem-atende", n: "04", t: "Quem atende" },
+  { id: "como-chegar", n: "05", t: "Como chegar" },
+];
+// faixa de janela do 25º andar, face direita (coordenadas da imagem 1116×2000)
+const win = "563,184 639,265 639,288 563,207";
+const mull = [[582, 204, 228], [601, 224, 248], [620, 244, 268]];
 const schema = {
   "@context": "https://schema.org", "@type": "Dentist", name: c.name, telephone: "+" + c.phoneE164,
   address: { "@type": "PostalAddress", streetAddress: "R. Antônio Rabelo Júnior, 161, sala 2501", addressLocality: "João Pessoa", addressRegion: "PB", postalCode: "58032-090", addressCountry: "BR" },
   openingHours: "Mo-Su 00:00-23:59", url: "https://perazzoodontologia.com/",
 };
-const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: site.faq.filter(f => !f.a.includes("[FALTA")).map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 ---
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Dentista 24 horas em João Pessoa | Perazzo Odontologia</title>
-  <meta name="description" content="Dentista 24 horas em João Pessoa, com atendimento sob aviso no Eco Business, Miramar. Urgência, implantes, facetas e clareamento. Chame no WhatsApp." />
-  <meta name="theme-color" content="#0d1b24" />
+  <meta name="description" content="Dentista 24 horas em João Pessoa, com atendimento sob aviso na sala 2501 do Eco Business, em Miramar. Urgência, implantes, facetas e clareamento." />
+  <meta name="theme-color" content="#1a1530" />
   <meta property="og:title" content="Dentista 24 horas em João Pessoa | Perazzo Odontologia" />
-  <meta property="og:description" content="Atendimento sob aviso, a qualquer hora, no Eco Business, Miramar." />
-  <meta property="og:image" content="/img/8.jpeg" />
+  <meta property="og:image" content="/img/og.jpg" />
   <link rel="canonical" href="https://perazzoodontologia.com/" />
+  <link rel="preload" as="image" href="/img/predio-por-do-sol.webp" fetchpriority="high" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </head>
 <body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
+<a class="skip" href="#urgencia">Pular para o conteúdo</a>
 
-<header class="hdr" id="hdr">
-  <div class="wrap">
-    <a class="logo" href="/">Perazzo Odontologia</a>
-    <nav aria-label="Principal">
-      <a href="#urgencia">Urgência</a>
-      <a href="#clinica">A clínica</a>
-      <a href="#tratamentos">Tratamentos</a>
-      <a href="#chegar">Como chegar</a>
-    </nav>
-    <a class="btn" href={waUrg} target="_blank" rel="noopener"><Fragment set:html={waIcon} /><span>WhatsApp</span></a>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="in">
+    <span class="logo">perazzo<i>.</i></span>
+    <div class="bar"><b id="loadbar"></b></div>
+    <span class="mono">Acendendo a sala 2501</span>
   </div>
+</div>
+
+<header class="hdr">
+  <a class="logo" href="/">perazzo<i>.</i></a>
+  <div class="meta mono"><span>Sala 2501 · Eco Business</span><span>João Pessoa <b id="clock">--:--</b></span></div>
+  <a class="btn wa" href={wa(site.wa.urgencia, "header")} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><Fragment set:html={waIcon} /><span>Atendimento 24h</span></a>
 </header>
 
-<main id="main">
-  <!-- 1 HERO -->
-  <section class="hero" id="hero" data-v="a" data-sky="night" aria-labelledby="h1">
-    <div class="plane sky" data-depth="0.05"></div>
-    <div class="plane stars" data-depth="0.08"></div>
-    <div class="plane city" data-depth="0.18" aria-hidden="true">
-      <svg viewBox="0 0 1600 200" preserveAspectRatio="none"><path fill="currentColor" d="M0 200V120h60V80h40v40h50V60h70v60h40V90h60v30h80V40h50v80h60V100h90v20h50V70h60v50h90V30h40v90h70V90h80v30h60V60h50v60h90V100h70v20h60V80h50v40h90v80Z"/></svg>
-    </div>
-    <div class="plane sea" data-depth="0.12" aria-hidden="true"></div>
-    <div class="plane building" data-depth="0.3" aria-hidden="true">
-      <svg viewBox="0 0 260 600" preserveAspectRatio="xMidYMax meet">
-        <rect x="10" y="20" width="240" height="590" fill="#0a161d" />
-        <rect x="10" y="20" width="240" height="8" fill="#13262f" />
-        {Array.from({ length: rows }).flatMap((_, r) => Array.from({ length: cols }).map((_, k) => {
-          const id = r === 2 && k === 1 ? "w2501" : undefined;
-          const on = lit.has(`${r}-${k + 1}`);
-          return <rect id={id} class={`win${on ? " on" : ""}`} x={26 + k * 44} y={44 + r * 40} width="30" height="26" rx="1" />;
-        }))}
-      </svg>
-    </div>
-    <div class="photo" aria-hidden="true"><img src="/img/8.jpeg" alt="" width="1024" height="585" fetchpriority="high" /></div>
-    <div class="hero-scrim"></div>
+<main>
+  <section class="exp" id="exp" aria-label="Visita à clínica">
+    <div class="stage" id="stage">
+      <div class="layer sky" id="sky"></div>
+      <div class="layer sun" id="sun"></div>
+      <div class="layer stars"></div>
 
-    <div class="hero-copy wrap">
-      <div class="inner">
-        <p class="badge" data-hero><i></i>{c.regime} · Miramar</p>
-        <h1 id="h1" data-hero>Dentista 24 horas em <em>João Pessoa.</em></h1>
-        <p class="sub" data-hero>Dor de dente ou outra urgência? Chame no WhatsApp a qualquer hora. A gente confirma o horário e acende a luz da clínica para você.</p>
-        <div class="cta" data-hero>
-          <a class="btn" href={waUrg} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Solicitar atendimento pelo WhatsApp</a>
-          <p class="proof"><a href={c.google} target="_blank" rel="noopener">Ver avaliações no Google</a> · {c.cro}</p>
+      <div class="bld" id="bld">
+        <img src="/img/predio-por-do-sol.webp" alt="Empresarial Eco Business ao pôr do sol, com a janela da sala 2501 acesa" width="1116" height="2000" fetchpriority="high" />
+        <svg class="lit" viewBox="0 0 1116 2000" aria-hidden="true">
+          <defs>
+            <linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1cf" /><stop offset="1" stop-color="#f3b866" /></linearGradient>
+            <filter id="bl" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9" /></filter>
+            <filter id="bl2" x="-400%" y="-400%" width="900%" height="900%"><feGaussianBlur stdDeviation="26" /></filter>
+          </defs>
+          <polygon class="glow" points={win} fill="#ffc46e" filter="url(#bl2)" opacity=".9" />
+          <polygon class="glow" points={win} fill="#ffd89a" filter="url(#bl)" />
+          <polygon points={win} fill="url(#wl)" />
+          {mull.map(([x, y1, y2]) => <line x1={x} y1={y1} x2={x} y2={y2} stroke="#7a5326" stroke-width="1.2" opacity=".55" />)}
+        </svg>
+        <button class="hot" id="hot" type="button" aria-label="Entrar na sala 2501"></button>
+        <span class="hot-label mono" id="hotLabel"><b>Sala 2501</b> toque para entrar</span>
+      </div>
+
+      <div class="layer ground"></div>
+      <div class="layer interior" id="interior"><canvas id="cv"></canvas></div>
+      <div class="layer flash" id="flash"></div>
+
+      <div class="intro" id="intro">
+        <span class="mono">{c.regime} · Miramar</span>
+        <h1>Dentista 24 horas em João Pessoa.</h1>
+        <p>Toque na única janela acesa do Eco Business e entre na clínica.</p>
+        <div class="row">
+          <a class="btn wa" href={wa(site.wa.urgencia, "hero")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Chamar no WhatsApp</a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="scrollhint mono" id="hint"><i></i>Role para entrar</div>
 
-  <!-- 2 URGÊNCIA -->
-  <section class="sec urg" id="urgencia" aria-labelledby="urg-h">
-    <div class="wrap grid">
-      <div class="sticky">
-        <h2 class="h2" id="urg-h" data-reveal>Quando vale chamar agora.</h2>
-        <p class="lead" data-reveal>Se alguma destas situações é a sua, não espere amanhecer. O que pode ser feito no atendimento de urgência:</p>
-        <a class="btn" href={wa(site.wa.urgencia, "urgencia")} target="_blank" rel="noopener" data-reveal><Fragment set:html={waIcon} />Chamar no WhatsApp</a>
-      </div>
-      <div>
-        <ul class="sit">
-          {site.situations.map(s => <li data-reveal><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      <article class="panel" id="urgencia" data-r="0.22,0.36">
+        <span class="mono">01 — Urgência</span>
+        <h2>Dor não espera amanhecer.</h2>
+        <p>Atendimento sob aviso, a qualquer hora. O que dá para resolver na urgência:</p>
+        <ul>{site.situations.map((s, i) => <li><small>0{i + 1}</small><span>{s.t}</span></li>)}</ul>
+        <div class="row"><a class="btn wa" href={wa(site.wa.urgencia, "urgencia")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Estou com dor agora</a></div>
+      </article>
+
+      <article class="panel" id="como-funciona" data-r="0.38,0.52">
+        <span class="mono">02 — Como funciona</span>
+        <h2>Três passos até a cadeira.</h2>
+        <ol>{site.steps.map((s, i) => <li><small>0{i + 1}</small><span>{s.t}<em>{s.d}</em></span></li>)}</ol>
+        <p>Pagamento: {c.payment}.</p>
+      </article>
+
+      <article class="panel" id="tratamentos" data-r="0.54,0.68">
+        <span class="mono">03 — Tratamentos</span>
+        <h2>Além da urgência.</h2>
+        <ul>{site.treatments.map(t => <li><small>→</small><span>{t.t}<em>{t.d}</em></span></li>)}</ul>
+        <div class="row"><a class="btn ghost" href={wa(site.wa.avaliacao, "tratamentos")} target="_blank" rel="noopener">Agendar avaliação</a></div>
+      </article>
+
+      <article class="panel" id="quem-atende" data-r="0.70,0.82">
+        <span class="mono">04 — Quem atende</span>
+        <h2>{c.rt}</h2>
+        <p>Responsável técnico · {c.cro}</p>
+        <ul>
+          <li><small>01</small><span>Consultório completo no 25º andar, com vista para o mar</span></li>
+          <li><small>02</small><span>Biossegurança com lavagem ultrassônica e manual</span></li>
+          <li><small>03</small><span>Prontuário digital</span></li>
         </ul>
-        <div class="steps">
-          {site.steps.map(s => <div data-reveal><b>{s.t}</b><p>{s.d}</p></div>)}
+      </article>
+
+      <article class="panel" id="como-chegar" data-r="0.84,0.99">
+        <span class="mono">05 — Como chegar</span>
+        <h2>Do elevador até a nossa porta.</h2>
+        <p>{c.address}</p>
+        <video src="/video/entrada.mp4" muted loop playsinline preload="none" aria-label="Caminho do corredor do 25º andar até a porta da sala 2501"></video>
+        <div class="row">
+          <a class="btn" href={c.maps} target="_blank" rel="noopener">Abrir no Maps</a>
+          <a class="btn ghost" href={wa(site.wa.urgencia, "chegar")} target="_blank" rel="noopener">Avisar que estou indo</a>
         </div>
-        <p class="pay" data-reveal>Pagamento: {c.payment}. Os valores são informados pelo WhatsApp, conforme o caso e o horário.</p>
-      </div>
+      </article>
+
+      <nav class="hud mono" id="hud" aria-label="Seções">
+        {sections.map(s => <a href={`#${s.id}`} data-go={s.id}>{s.n} {s.t}</a>)}
+      </nav>
     </div>
   </section>
 
-  <!-- 3 PICO: JORNADA PELA CLÍNICA -->
-  <section class="tour" id="clinica" aria-labelledby="tour-h">
-    <div class="tour-track" id="tourTrack">
-      <div class="tour-pin">
-        <img class="tour-fallback" id="tourFallback" src="/tour/f/0001.webp" alt="Chegada ao Empresarial Eco Business, em Miramar" width="960" height="1040" loading="lazy" />
-        <canvas id="tourCanvas" aria-hidden="true" hidden></canvas>
-        <div class="grade"></div>
-        <div class="tour-head wrap">
-          <h2 class="h2" id="tour-h">Da rua até a sala 2501.</h2>
-          <p>Role para fazer o caminho de verdade: do estacionamento ao consultório. Assim você já chega sabendo onde ir, mesmo de madrugada.</p>
-        </div>
-        <div class="stops wrap">
-          <ol>
-            {site.tour.map((s, i) => <li><button type="button" data-stop={i} data-at={s.at} aria-current={i === 0 ? "true" : "false"}>{s.t}</button></li>)}
-          </ol>
-          <div class="stop-card" id="stopCard" aria-live="polite"><b>{site.tour[0].t}</b><p>{site.tour[0].d}</p></div>
-        </div>
-        <div class="progress" id="tourProgress"></div>
-      </div>
+  <section class="contact" aria-labelledby="ct-h">
+    <span class="mono">Sala 2501 · Eco Business · Miramar</span>
+    <h2 id="ct-h">A luz fica acesa <em>para você.</em></h2>
+    <p>Mande uma mensagem agora. A gente responde, confirma o horário e espera você na clínica.</p>
+    <div class="row">
+      <a class="btn wa" href={wa(site.wa.urgencia, "fechamento")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Chamar no WhatsApp</a>
+      <a class="btn ghost" href={`tel:+${c.phoneE164}`}>{c.phone}</a>
     </div>
-    <script type="application/json" id="tourData" set:html={JSON.stringify(site.tour)} />
-  </section>
-
-  <!-- 4 QUEM ATENDE -->
-  <section class="sec dr" aria-labelledby="dr-h">
-    <div class="wrap grid">
-      <div class="ph mask" data-reveal-mask>[FALTA: foto do Dr. Raphael Perazzo, 4:5]</div>
-      <div>
-        <h2 class="h2" id="dr-h" data-reveal>Quem atende você.</h2>
-        <p class="lead" data-reveal>[FALTA: trajetória real do Dr. Raphael Perazzo em 2 ou 3 frases: formação, anos de clínica, áreas de atuação.]</p>
-        <dl data-reveal>
-          <dt>Responsável técnico</dt><dd>{c.rt}</dd>
-          <dt>Registro</dt><dd>{c.cro}</dd>
-          <dt>Biossegurança</dt><dd>Lavagem ultrassônica + manual</dd>
-          <dt>Prontuário</dt><dd>Digital</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 AVALIAÇÕES -->
-  <section class="sec rev" aria-labelledby="rev-h">
-    <div class="wrap">
-      <h2 class="h2" id="rev-h" data-reveal>O que dizem os pacientes.</h2>
-      <div class="box" data-reveal>
-        <p>[FALTA: nota, número de avaliações e 3 a 6 trechos reais do Google, com nome e data. Nenhuma avaliação é inventada.]</p>
-        <a href={c.google} target="_blank" rel="noopener">Ler as avaliações no Google →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6 CHEGADA -->
-  <section class="sec arrive" id="chegar" aria-labelledby="ch-h">
-    <div class="wrap grid">
-      <div class="map mask" data-reveal-mask>
-        <iframe title="Mapa: Perazzo Odontologia no Eco Business" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Empresarial+Eco+Business,+R.+Ant%C3%B4nio+Rabelo+J%C3%BAnior,+161,+Jo%C3%A3o+Pessoa&output=embed"></iframe>
-      </div>
-      <div>
-        <h2 class="h2" id="ch-h" data-reveal>Fácil de chegar, a qualquer hora.</h2>
-        <address data-reveal>Empresarial Eco Business<br />R. Antônio Rabelo Júnior, 161<br />Sala 2501, Miramar, João Pessoa</address>
-        <p class="lead" data-reveal>[FALTA: estacionamento e acesso ao prédio à noite.]</p>
-        <a class="btn" href={c.maps} target="_blank" rel="noopener" data-reveal>Abrir no Google Maps</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 TRATAMENTOS -->
-  <section class="sec" id="tratamentos" aria-labelledby="tr-h">
-    <div class="wrap">
-      <h2 class="h2" id="tr-h" data-reveal>Além da urgência.</h2>
-      <p class="lead" data-reveal>Tratamentos com hora marcada, no mesmo consultório.</p>
-      <div class="bento">
-        {site.treatments.map(t => <a class={t.size} href={wa(site.wa.avaliacao + " Tenho interesse em: " + t.t, t.slug)} target="_blank" rel="noopener" data-reveal><span class="go">Agendar avaliação →</span><h3>{t.t}</h3><p>{t.d}</p></a>)}
-      </div>
-    </div>
-  </section>
-
-  <!-- 8 FAQ -->
-  <section class="sec faq" aria-labelledby="faq-h">
-    <div class="wrap grid">
-      <h2 class="h2" id="faq-h" data-reveal>Perguntas que todo mundo faz.</h2>
-      <div data-reveal>
-        {site.faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 FECHAMENTO -->
-  <section class="close" aria-labelledby="cl-h">
-    <div class="window" aria-hidden="true"></div>
-    <div class="wrap">
-      <h2 class="h2" id="cl-h" data-reveal>A luz da sala 2501 <em>acende para você.</em></h2>
-      <p data-reveal>Mande uma mensagem agora. A gente responde, confirma o horário e espera você na clínica.</p>
-      <a class="btn" href={wa(site.wa.urgencia, "fechamento")} target="_blank" rel="noopener" data-reveal><Fragment set:html={waIcon} />Solicitar atendimento pelo WhatsApp</a>
-    </div>
+    <dl>
+      <div><dt class="mono">Endereço</dt><dd>{c.address}</dd></div>
+      <div><dt class="mono">Atendimento</dt><dd>{c.regime}</dd></div>
+      <div><dt class="mono">Avaliações</dt><dd><a href={c.google} target="_blank" rel="noopener">Ver no Google →</a></dd></div>
+    </dl>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p>{c.legal} · CNPJ {c.cnpj}<br />Responsável técnico: {c.rt}, {c.cro}</p>
-    <p>{c.address}<br /><a href={`tel:+${c.phoneE164}`}>{c.phone}</a> · <a href="/politica-de-privacidade/">Política de privacidade</a></p>
-  </div>
+  <span>{c.legal} · CNPJ {c.cnpj}</span>
+  <span>Responsável técnico: {c.rt}, {c.cro}</span>
 </footer>
 
-<a class="btn sticky-cta" id="stickyCta" href={wa(site.wa.urgencia, "sticky")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Solicitar atendimento</a>
-
-<nav class="vswitch" aria-label="Direção do hero (só no preview)">
-  <a href="?hero=a" data-v="a">A · Prédio</a><a href="?hero=b" data-v="b">B · Editorial</a><a href="?hero=c" data-v="c">C · Foto noturna</a>
-</nav>
-
 <script>
-  import "../scripts/motion.js";
+  import "../scripts/experience.js";
 </script>
 </body>
 </html>
