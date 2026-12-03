@@ -1,0 +1,29 @@
+{
+  "redirects": [
+    {
+      "source": "/nossos-servicos",
+      "destination": "/#tratamentos",
+      "permanent": false
+    },
+    {
+      "source": "/perazzo-odontologia-quem-somos",
+      "destination": "/#clinica",
+      "permanent": false
+    },
+    {
+      "source": "/videos-e-tutoriais",
+      "destination": "/#clinica",
+      "permanent": false
+    },
+    {
+      "source": "/atendimento-de-urgencia-odontologica-24-horas",
+      "destination": "/#urgencia",
+      "permanent": false
+    },
+    {
+      "source": "/implantes-dentarios-em-joao-pessoa",
+      "destination": "/#tratamentos",
+      "permanent": false
+    }
+  ]
+}

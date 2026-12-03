@@ -1,0 +1,158 @@
+{
+  "clinic": {
+    "name": "Perazzo Odontologia",
+    "legal": "Instituto Perazzo de Odontologia Ltda",
+    "cnpj": "33.826.606/0001-30",
+    "rt": "Dr. Raphael Perazzo",
+    "cro": "CRO-PB 4165",
+    "address": "Empresarial Eco Business, R. Antônio Rabelo Júnior, 161, sala 2501, Miramar, João Pessoa, PB, 58032-090",
+    "addressShort": "Eco Business, sala 2501, Miramar",
+    "phone": "(83) 99626-6678",
+    "phoneE164": "5583996266678",
+    "maps": "https://maps.app.goo.gl/nQ98pa7tC46KgKsk7",
+    "google": "https://g.page/r/CcFaPVXKnMaqEA0",
+    "regime": "Atendimento 24h sob aviso",
+    "payment": "Crédito, débito e PIX"
+  },
+  "wa": {
+    "urgencia": "Olá! Estou com uma urgência odontológica e preciso de atendimento.",
+    "avaliacao": "Olá! Vim pelo site e gostaria de agendar uma avaliação."
+  },
+  "situations": [
+    {
+      "t": "Dor de dente forte",
+      "d": "Avaliação, radiografia e alívio da dor no mesmo atendimento, quando o caso permite."
+    },
+    {
+      "t": "Rosto inchado ou abscesso",
+      "d": "Drenagem e prescrição de medicamentos conforme avaliação clínica."
+    },
+    {
+      "t": "Dente quebrado ou restauração que caiu",
+      "d": "Restauração ou curativo para proteger o dente até o tratamento definitivo."
+    },
+    {
+      "t": "Prótese solta",
+      "d": "Recimentação de prótese fixa e reparafusamento de prótese unitária sobre implante."
+    },
+    {
+      "t": "Canal inflamado",
+      "d": "Acesso de canal para descompressão, que costuma aliviar a dor rapidamente."
+    }
+  ],
+  "steps": [
+    {
+      "t": "Chame no WhatsApp",
+      "d": "Conte o que está sentindo. Pode ser a qualquer hora."
+    },
+    {
+      "t": "Confirme o horário antes de sair",
+      "d": "O atendimento é sob aviso: a gente confirma quando o dentista estará na clínica."
+    },
+    {
+      "t": "Venha à sala 2501",
+      "d": "Eco Business, Miramar. Você é recebido num consultório completo."
+    }
+  ],
+  "tour": [
+    {
+      "at": 0,
+      "t": "Chegada",
+      "d": "Estacionamento coberto no próprio Eco Business, com vagas acessíveis."
+    },
+    {
+      "at": 0.255,
+      "t": "Entrada",
+      "d": "Entrada frontal pela R. Antônio Rabelo Júnior, 161, em Miramar."
+    },
+    {
+      "at": 0.436,
+      "t": "Hall",
+      "d": "Hall com recepção do prédio e piso tátil."
+    },
+    {
+      "at": 0.545,
+      "t": "25º andar",
+      "d": "Elevador direto até o 25º andar."
+    },
+    {
+      "at": 0.655,
+      "t": "Sala 2501",
+      "d": "A porta da Perazzo Odontologia, com o nome do responsável técnico."
+    },
+    {
+      "at": 0.782,
+      "t": "Recepção",
+      "d": "Sala de espera tranquila, para você chegar com calma."
+    },
+    {
+      "at": 0.864,
+      "t": "Consultório",
+      "d": "Consultório completo, com vista para o mar de João Pessoa."
+    }
+  ],
+  "treatments": [
+    {
+      "slug": "lentes-e-facetas",
+      "t": "Lentes e facetas de porcelana",
+      "d": "Cor, forma e alinhamento do sorriso com porcelana de alta translucidez.",
+      "size": "lg"
+    },
+    {
+      "slug": "implantes",
+      "t": "Implantes dentários",
+      "d": "Planejamento cuidadoso para devolver a função de mastigar e sorrir.",
+      "size": "md"
+    },
+    {
+      "slug": "clareamento",
+      "t": "Clareamento",
+      "d": "Dentes mais claros com acompanhamento profissional.",
+      "size": "sm"
+    },
+    {
+      "slug": "ortodontia",
+      "t": "Ortodontia autoligável",
+      "d": "Aparelho de forças leves, sem as borrachinhas tradicionais.",
+      "size": "sm"
+    },
+    {
+      "slug": "coroas-e-proteses",
+      "t": "Coroas e próteses",
+      "d": "Reabilitação com materiais de primeira linha.",
+      "size": "md"
+    },
+    {
+      "slug": "restauracoes",
+      "t": "Restaurações em resina",
+      "d": "Resina por estratificação, com foco em estética e durabilidade.",
+      "size": "sm"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vocês atendem de madrugada mesmo?",
+      "a": "Sim, o atendimento é 24 horas, sob aviso. Chame no WhatsApp, a gente confirma o horário e você vem à clínica."
+    },
+    {
+      "q": "Quanto tempo leva para ser atendido à noite?",
+      "a": "[FALTA: tempo médio real entre a mensagem e o atendimento noturno]"
+    },
+    {
+      "q": "O que é resolvido no atendimento de urgência?",
+      "a": "Alívio da dor, radiografia, drenagem de abscesso, acesso de canal, restauração ou curativo, recimentação de prótese e, conforme avaliação, extração. Se uma extração não for possível na hora, ela é reagendada sem custo."
+    },
+    {
+      "q": "Quais formas de pagamento?",
+      "a": "Crédito, débito e PIX. Valores são informados pelo WhatsApp, conforme o caso e o horário."
+    },
+    {
+      "q": "Como chego e onde estaciono?",
+      "a": "Empresarial Eco Business, R. Antônio Rabelo Júnior, 161, sala 2501, Miramar. [FALTA: informação de estacionamento e acesso noturno]"
+    },
+    {
+      "q": "Atendem convênio?",
+      "a": "[FALTA: confirmar convênios aceitos]"
+    }
+  ]
+}
