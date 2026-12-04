@@ -15,43 +15,44 @@
     "payment": "Crédito, débito e PIX"
   },
   "wa": {
-    "urgencia": "Olá! Estou com uma urgência odontológica e preciso de atendimento.",
-    "avaliacao": "Olá! Vim pelo site e gostaria de agendar uma avaliação."
+    "urgencia": "Olá! Estou precisando de atendimento odontológico de urgência.",
+    "avaliacao": "Olá! Gostaria de agendar uma avaliação na Perazzo Odontologia.",
+    "caminho": "Olá! Estou a caminho da sala 2501."
   },
   "situations": [
     {
       "t": "Dor de dente forte",
-      "d": "Avaliação, radiografia e alívio da dor no mesmo atendimento, quando o caso permite."
+      "d": "Avaliação, radiografia e alívio da dor."
     },
     {
       "t": "Rosto inchado ou abscesso",
-      "d": "Drenagem e prescrição de medicamentos conforme avaliação clínica."
+      "d": "Drenagem e medicação, conforme a avaliação."
     },
     {
       "t": "Dente quebrado ou restauração que caiu",
-      "d": "Restauração ou curativo para proteger o dente até o tratamento definitivo."
+      "d": "Proteção do dente até o tratamento definitivo."
     },
     {
       "t": "Prótese solta",
-      "d": "Recimentação de prótese fixa e reparafusamento de prótese unitária sobre implante."
+      "d": "Recimentação da prótese fixa ou reaperto sobre o implante."
     },
     {
       "t": "Canal inflamado",
-      "d": "Acesso de canal para descompressão, que costuma aliviar a dor rapidamente."
+      "d": "Abertura do canal para aliviar a pressão."
     }
   ],
   "steps": [
     {
-      "t": "Chame no WhatsApp",
-      "d": "Conte o que está sentindo. Pode ser a qualquer hora."
+      "t": "Mande uma mensagem",
+      "d": "Conte o que está sentindo. Pode ser às três da manhã."
     },
     {
-      "t": "Confirme o horário antes de sair",
-      "d": "O atendimento é sob aviso: a gente confirma quando o dentista estará na clínica."
+      "t": "Combine o horário",
+      "d": "O atendimento é sob aviso: você sai de casa sabendo a hora em que o dentista estará na sala."
     },
     {
-      "t": "Venha à sala 2501",
-      "d": "Eco Business, Miramar. Você é recebido num consultório completo."
+      "t": "Suba ao 25º andar",
+      "d": "Estacionamento no próprio prédio. Café e água na recepção."
     }
   ],
   "tour": [
@@ -95,19 +96,19 @@
     {
       "slug": "lentes-e-facetas",
       "t": "Lentes e facetas de porcelana",
-      "d": "Cor, forma e alinhamento do sorriso com porcelana de alta translucidez.",
+      "d": "Planejadas dente a dente: cor, forma e proporção pensadas para o seu rosto.",
       "size": "lg"
     },
     {
       "slug": "implantes",
       "t": "Implantes dentários",
-      "d": "Planejamento cuidadoso para devolver a função de mastigar e sorrir.",
+      "d": "Para repor o dente que falta, com cada etapa explicada antes de começar.",
       "size": "md"
     },
     {
       "slug": "clareamento",
       "t": "Clareamento",
-      "d": "Dentes mais claros com acompanhamento profissional.",
+      "d": "Com acompanhamento do dentista do começo ao fim.",
       "size": "sm"
     },
     {
@@ -119,13 +120,13 @@
     {
       "slug": "coroas-e-proteses",
       "t": "Coroas e próteses",
-      "d": "Reabilitação com materiais de primeira linha.",
+      "d": "Para devolver forma e função a dentes muito desgastados ou perdidos.",
       "size": "md"
     },
     {
       "slug": "restauracoes",
       "t": "Restaurações em resina",
-      "d": "Resina por estratificação, com foco em estética e durabilidade.",
+      "d": "Feitas em camadas, na cor do seu dente.",
       "size": "sm"
     }
   ],

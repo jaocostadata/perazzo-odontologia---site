@@ -5,6 +5,9 @@ const c = site.clinic;
 const wa = (msg: string, src = "home") =>
   `https://wa.me/${c.phoneE164}?text=${encodeURIComponent(msg)}&utm_source=site&utm_content=${src}`;
 const waIcon = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>`;
+// cenas da caminhada (renders em CG) e o painel que acompanha cada uma
+const W0 = 0.19, WL = 0.16; // início da caminhada e duração de cada cena (fração do trilho)
+const r = (i: number) => `${(W0 + WL * i + 0.015).toFixed(3)},${(W0 + WL * i + 0.13).toFixed(3)}`;
 const sections = [
   { id: "urgencia", n: "01", t: "Urgência" },
   { id: "como-funciona", n: "02", t: "Como funciona" },
@@ -12,7 +15,6 @@ const sections = [
   { id: "quem-atende", n: "04", t: "Quem atende" },
   { id: "como-chegar", n: "05", t: "Como chegar" },
 ];
-// faixa de janela do 25º andar, face direita (coordenadas da imagem 1116×2000)
 const win = "563,184 639,265 639,288 563,207";
 const mull = [[582, 204, 228], [601, 224, 248], [620, 244, 268]];
 const schema = {
@@ -27,9 +29,10 @@ const schema = {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Dentista 24 horas em João Pessoa | Perazzo Odontologia</title>
-  <meta name="description" content="Dentista 24 horas em João Pessoa, com atendimento sob aviso na sala 2501 do Eco Business, em Miramar. Urgência, implantes, facetas e clareamento." />
+  <meta name="description" content="Dentista 24 horas em João Pessoa. Atendimento sob aviso, a qualquer hora, na sala 2501 do Eco Business, em Miramar. Urgência, lentes, implantes e clareamento." />
   <meta name="theme-color" content="#1a1530" />
   <meta property="og:title" content="Dentista 24 horas em João Pessoa | Perazzo Odontologia" />
+  <meta property="og:description" content="Quando a dor chega fora de hora, a sala 2501 acende." />
   <meta property="og:image" content="/img/og.jpg" />
   <link rel="canonical" href="https://perazzoodontologia.com/" />
   <link rel="preload" as="image" href="/img/predio-por-do-sol.webp" fetchpriority="high" />
@@ -49,7 +52,7 @@ const schema = {
 <header class="hdr">
   <a class="logo" href="/">perazzo<i>.</i></a>
   <div class="meta mono"><span>Sala 2501 · Eco Business</span><span>João Pessoa <b id="clock">--:--</b></span></div>
-  <a class="btn wa" href={wa(site.wa.urgencia, "header")} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><Fragment set:html={waIcon} /><span>Atendimento 24h</span></a>
+  <a class="btn wa" href={wa(site.wa.urgencia, "header")} target="_blank" rel="noopener" aria-label="Pedir atendimento pelo WhatsApp"><Fragment set:html={waIcon} /><span>Pedir atendimento</span></a>
 </header>
 
 <main>
@@ -81,56 +84,62 @@ const schema = {
       <div class="layer flash" id="flash"></div>
 
       <div class="intro" id="intro">
-        <span class="mono">{c.regime} · Miramar</span>
-        <h1>Dentista 24 horas em João Pessoa.</h1>
-        <p>Toque na única janela acesa do Eco Business e entre na clínica.</p>
+        <span class="mono">Dentista 24 horas · João Pessoa</span>
+        <h1>Quando a dor chega fora de hora, a sala 2501 acende.</h1>
+        <p>Atendimento sob aviso, de dia ou de madrugada, no 25º andar do Eco Business, em Miramar. Toque na janela acesa para entrar.</p>
         <div class="row">
-          <a class="btn wa" href={wa(site.wa.urgencia, "hero")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Chamar no WhatsApp</a>
+          <a class="btn wa" href={wa(site.wa.urgencia, "hero")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Pedir atendimento pelo WhatsApp</a>
         </div>
       </div>
-      <div class="scrollhint mono" id="hint"><i></i>Role para entrar</div>
+      <div class="scrollhint mono" id="hint"><i></i>Ou role para entrar</div>
+      <div class="scene-cap mono" id="sceneCap" aria-hidden="true"><i id="sceneN">01</i><span id="sceneT">Recepção</span></div>
 
-      <article class="panel" id="urgencia" data-r="0.22,0.36">
+      <article class="panel" id="urgencia" data-r={r(0)}>
         <span class="mono">01 — Urgência</span>
-        <h2>Dor não espera amanhecer.</h2>
-        <p>Atendimento sob aviso, a qualquer hora. O que dá para resolver na urgência:</p>
-        <ul>{site.situations.map((s, i) => <li><small>0{i + 1}</small><span>{s.t}</span></li>)}</ul>
+        <h2>Dor às três da manhã também tem consultório.</h2>
+        <p>Chame pelo WhatsApp, conte o que está sentindo e combine o horário. Quando você chegar, a sala já está pronta.</p>
+        <ul>{site.situations.map((s, i) => <li><small>0{i + 1}</small><span>{s.t}<em>{s.d}</em></span></li>)}</ul>
+        <p>O que for possível resolver no mesmo atendimento, resolvemos ali. O restante fica planejado.</p>
         <div class="row"><a class="btn wa" href={wa(site.wa.urgencia, "urgencia")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Estou com dor agora</a></div>
       </article>
 
-      <article class="panel" id="como-funciona" data-r="0.38,0.52">
+      <article class="panel" id="como-funciona" data-r={r(1)}>
         <span class="mono">02 — Como funciona</span>
-        <h2>Três passos até a cadeira.</h2>
+        <h2>Você avisa. A gente acende a luz.</h2>
         <ol>{site.steps.map((s, i) => <li><small>0{i + 1}</small><span>{s.t}<em>{s.d}</em></span></li>)}</ol>
-        <p>Pagamento: {c.payment}.</p>
+        <p>Pagamento no crédito, no débito ou no Pix.</p>
       </article>
 
-      <article class="panel" id="tratamentos" data-r="0.54,0.68">
+      <article class="panel" id="tratamentos" data-r={r(2)}>
         <span class="mono">03 — Tratamentos</span>
-        <h2>Além da urgência.</h2>
+        <h2>Depois da urgência, com calma.</h2>
+        <p>No mesmo consultório, com hora marcada.</p>
         <ul>{site.treatments.map(t => <li><small>→</small><span>{t.t}<em>{t.d}</em></span></li>)}</ul>
-        <div class="row"><a class="btn ghost" href={wa(site.wa.avaliacao, "tratamentos")} target="_blank" rel="noopener">Agendar avaliação</a></div>
+        <div class="row"><a class="btn ghost" href={wa(site.wa.avaliacao, "tratamentos")} target="_blank" rel="noopener">Agendar uma avaliação</a></div>
       </article>
 
-      <article class="panel" id="quem-atende" data-r="0.70,0.82">
+      <article class="panel" id="quem-atende" data-r={r(3)}>
         <span class="mono">04 — Quem atende</span>
         <h2>{c.rt}</h2>
-        <p>Responsável técnico · {c.cro}</p>
+        <p>Cirurgião-dentista · {c.cro} · Responsável técnico pela clínica</p>
         <ul>
-          <li><small>01</small><span>Consultório completo no 25º andar, com vista para o mar</span></li>
-          <li><small>02</small><span>Biossegurança com lavagem ultrassônica e manual</span></li>
-          <li><small>03</small><span>Prontuário digital</span></li>
+          <li><small>01</small><span>Radiografia feita na própria cadeira<em>O diagnóstico sai ali, sem você trocar de sala ou de endereço.</em></span></li>
+          <li><small>02</small><span>Instrumental em lavagem ultrassônica e manual<em>Antes de cada atendimento.</em></span></li>
+          <li><small>03</small><span>Prontuário digital<em>Seu histórico guardado de uma consulta para a outra.</em></span></li>
         </ul>
       </article>
 
-      <article class="panel" id="como-chegar" data-r="0.84,0.99">
+      <article class="panel" id="como-chegar" data-r={r(4)}>
         <span class="mono">05 — Como chegar</span>
-        <h2>Do elevador até a nossa porta.</h2>
-        <p>{c.address}</p>
-        <video src="/video/entrada.mp4" muted loop playsinline preload="none" aria-label="Caminho do corredor do 25º andar até a porta da sala 2501"></video>
+        <h2>25º andar, de frente para o mar de Miramar.</h2>
+        <p>Empresarial Eco Business · R. Antônio Rabelo Júnior, 161, sala 2501. Estacionamento no subsolo do prédio, com vagas acessíveis.</p>
+        <div class="door" aria-label="O corredor do 25º andar e a porta da sala 2501">
+          <img src="/cg/corredor.webp" alt="" width="1448" height="1086" loading="lazy" />
+          <img src="/cg/porta.webp" alt="" width="1448" height="1086" loading="lazy" />
+        </div>
         <div class="row">
           <a class="btn" href={c.maps} target="_blank" rel="noopener">Abrir no Maps</a>
-          <a class="btn ghost" href={wa(site.wa.urgencia, "chegar")} target="_blank" rel="noopener">Avisar que estou indo</a>
+          <a class="btn ghost" href={wa(site.wa.caminho, "chegar")} target="_blank" rel="noopener">Avisar que estou a caminho</a>
         </div>
       </article>
 
@@ -142,23 +151,23 @@ const schema = {
 
   <section class="contact" aria-labelledby="ct-h">
     <span class="mono">Sala 2501 · Eco Business · Miramar</span>
-    <h2 id="ct-h">A luz fica acesa <em>para você.</em></h2>
-    <p>Mande uma mensagem agora. A gente responde, confirma o horário e espera você na clínica.</p>
+    <h2 id="ct-h">Mande a mensagem. A luz da 2501 <em>acende para você.</em></h2>
+    <p>Respondemos pelo WhatsApp, combinamos o horário e esperamos você na sala.</p>
     <div class="row">
-      <a class="btn wa" href={wa(site.wa.urgencia, "fechamento")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Chamar no WhatsApp</a>
-      <a class="btn ghost" href={`tel:+${c.phoneE164}`}>{c.phone}</a>
+      <a class="btn wa" href={wa(site.wa.urgencia, "fechamento")} target="_blank" rel="noopener"><Fragment set:html={waIcon} />Pedir atendimento pelo WhatsApp</a>
+      <a class="btn ghost" href={`tel:+${c.phoneE164}`}>Ligar: {c.phone}</a>
     </div>
     <dl>
-      <div><dt class="mono">Endereço</dt><dd>{c.address}</dd></div>
-      <div><dt class="mono">Atendimento</dt><dd>{c.regime}</dd></div>
-      <div><dt class="mono">Avaliações</dt><dd><a href={c.google} target="_blank" rel="noopener">Ver no Google →</a></dd></div>
+      <div><dt class="mono">Endereço</dt><dd>Empresarial Eco Business, sala 2501<br />R. Antônio Rabelo Júnior, 161, Miramar, João Pessoa</dd></div>
+      <div><dt class="mono">Horário</dt><dd>24 horas, sob aviso pelo WhatsApp</dd></div>
+      <div><dt class="mono">Avaliações</dt><dd><a href={c.google} target="_blank" rel="noopener">Ler no Google →</a></dd></div>
     </dl>
   </section>
 </main>
 
 <footer>
   <span>{c.legal} · CNPJ {c.cnpj}</span>
-  <span>Responsável técnico: {c.rt}, {c.cro}</span>
+  <span>Responsável técnico: {c.rt}, cirurgião-dentista, {c.cro}</span>
 </footer>
 
 <script>
